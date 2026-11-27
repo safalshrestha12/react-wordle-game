@@ -1,0 +1,142 @@
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #ffffff;
+  background: #121213;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: #121213;
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.app-header {
+  width: 100%;
+  min-height: 76px;
+  padding: 8px 18px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  border-bottom: 1px solid #3a3a3c;
+}
+
+.help-button {
+  width: 36px;
+  height: 36px;
+  justify-self: start;
+  border: 1px solid #818384;
+  border-radius: 50%;
+  background: transparent;
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.help-button:hover {
+  background: #3a3a3c;
+}
+
+.help-button:focus-visible,
+.close-modal-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.header-brand {
+  text-align: center;
+}
+
+.app-header h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.app-header p {
+  margin: 3px 0 0;
+  color: #818384;
+  font-size: 12px;
+}
+
+.game-content {
+  width: min(100%, 520px);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 12px 16px;
+}
+
+.message-slot {
+  height: 42px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.toast-message {
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #121213;
+  font-size: 14px;
+  font-weight: 700;
+  animation: toast-in 150ms ease-out;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-height: 700px) and (min-width: 601px) {
+  .app-header {
+    min-height: 66px;
+  }
+
+  .game-content {
+    padding-top: 8px;
+  }
+
+  @media (max-width: 380px) {
+    .app-header {
+      padding-inline: 12px;
+    }
+
+    .app-header h1 {
+      font-size: 23px;
+    }
+
+    .app-header p {
+      font-size: 11px;
+    }
+  }
+
+  .message-slot {
+    height: 32px;
+  }
+}

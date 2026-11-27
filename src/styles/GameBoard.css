@@ -1,0 +1,110 @@
+.game-board {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0 auto auto;
+}
+
+.board-row {
+  display: grid;
+  grid-template-columns: repeat(5, min( min(62px, 16vw), 62px));
+  gap: 5px;
+}
+
+.tile {
+  width: min( min(62px, 16vw), 62px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 2px solid #3a3a3c;
+  color: #ffffff;
+  font-size: clamp(24px, 8vw, 34px);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.tile.filled {
+  border-color: #565758;
+  animation: tile-pop 100ms ease-in-out;
+}
+
+.tile.active {
+  border-color: #818384;
+}
+
+.tile.correct,
+.key.correct {
+  border-color: #538d4e;
+  background-color: #538d4e;
+}
+
+.tile.present,
+.key.present {
+  border-color: #b59f3b;
+  background-color: #b59f3b;
+}
+
+.tile.absent,
+.key.absent {
+  border-color: #3a3a3c;
+  background-color: #3a3a3c;
+}
+
+.tile.correct,
+.tile.present,
+.tile.absent {
+  animation: tile-flip 500ms ease forwards;
+}
+
+.current-row .tile {
+  animation: none;
+}
+
+.current-row .tile.filled {
+  animation: tile-pop 100ms ease-in-out;
+}
+
+.game-board:has(.tile-pop) {
+  animation: none;
+}
+
+.game-board.shake {
+  animation: board-shake 350ms ease-in-out;
+}
+
+@keyframes tile-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes tile-flip {
+  0% { transform: rotateX(0); }
+  45% { transform: rotateX(90deg); }
+  55% { transform: rotateX(90deg); }
+  100% { transform: rotateX(0); }
+}
+
+@keyframes board-shake {
+  15%, 85% { transform: translateX(-4px); }
+  30%, 70% { transform: translateX(6px); }
+  45%, 55% { transform: translateX(-6px); }
+}
+
+@media (max-width: 380px) {
+  .game-board {
+    gap: 4px;
+  }
+
+  .board-row {
+    grid-template-columns: repeat(5, min(16vw, 56px));
+    gap: 4px;
+  }
+
+  .tile {
+    width: min(16vw, 56px);
+    border-width: 1px;
+  }
+}

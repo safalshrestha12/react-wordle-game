@@ -1,0 +1,71 @@
+.keyboard {
+  width: 100%;
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.keyboard-row {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.key {
+  min-width: 0;
+  flex: 1;
+  height: 54px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 4px;
+  background: #818384;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: background-color 120ms ease, transform 80ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.key:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.key:disabled {
+  cursor: default;
+}
+
+.key-wide {
+  flex: 1.5;
+  font-size: 11px;
+}
+
+.key.correct,
+.key.present,
+.key.absent {
+  border: 0;
+}
+
+@media (max-width: 480px) {
+  .keyboard {
+    gap: 7px;
+    margin-top: 16px;
+  }
+
+  .keyboard-row {
+    gap: 4px;
+  }
+
+  .key {
+    height: clamp(46px, 13vw, 54px);
+    font-size: clamp(11px, 3.2vw, 13px);
+  }
+
+  .key-wide {
+    flex: 1.65;
+    font-size: clamp(9px, 2.7vw, 11px);
+  }
+}
